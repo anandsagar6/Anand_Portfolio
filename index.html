@@ -1,1163 +1,654 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anand Sagar Personal Portfolio</title>
-
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="style.css">
-
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anand Sagar — Java &amp; Android Developer</title>
+  <meta name="description" content="Anand Sagar — Java & Android Developer based in Bangalore. Building scalable mobile applications with Firebase, Java, and modern Android architecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/Profile.jpg" alt="Anand Sagar" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Anand Sagar">Anand Sagar</h1>
-
-          <p class="title">Java Developer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:anandsagar0006@gmail.com" class="contact-link">anandsagar0006@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+91 8102380197" class="contact-link">+91 8102380197</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1982-06-23">6 January, 2004</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Bangalore, India</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://www.facebook.com/profile.php?id=100092881424320" class="social-link" target="_blank">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-        
-          <li class="social-item">
-            <a href="https://twitter.com/yourprofile" class="social-link" target="_blank">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-        
-          <li class="social-item">
-            <a href="https://www.instagram.com/anandsagar.06/" class="social-link" target="_blank">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Projects</button>
-          </li>
-
-        
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I am a passionate Java Developer with strong skills in software development and Android app development. I have hands-on experience in Java, Firebase, MySQL, JDBC, and Object-Oriented Programming, with additional knowledge of React.js and Spring Boot (basic).
-          </p>
-
-          <p>
-           Having successfully completed my B.Tech in Computer Science (2025), I have worked on multiple academic and internship projects that enhanced my ability to build scalable, real-time, and user-friendly applications. I am eager to apply my technical expertise in real-world projects while continuously learning and growing as a software professional.
-          </p>
-
-          <a href="./assets/images/Anand_Resume2.pdf" class="download-resume-btn" target="_blank">Download Resume</a>
-
-        </section>
-        
-        
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">Links</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-              <a href="https://www.linkedin.com/in/anandsagar0006/" target="_blank" class="service-link"> <!-- Add the profile URL here -->
-                <div class="service-icon-box">
-                  <img src="./assets/images/linkedin.png" alt="GitHub icon" width="40">
-                </div>
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Linkedin</h4>
-                  <p class="service-item-text">
-                    View my professional profile and projects
-                  </p>
-                </div>
-              </a>
-            </li>
-            
-            <li class="service-item">
-              <a href="https://leetcode.com/u/anandsagar0006/" target="_blank" class="service-link"> <!-- Add the profile URL here -->
-                <div class="service-icon-box">
-                  <img src="./assets/images/leetcode.png" alt="LeetCode icon" width="40">
-                </div>
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">LeetCode</h4>
-                  <p class="service-item-text">
-                    1600+ contest rating—competitive programming achievements
-                  </p>
-                </div>
-              </a>
-            </li>
-            
-            <li class="service-item">
-              <a href="https://github.com/anandsagar6" target="_blank" class="service-link"> <!-- Add the profile URL here -->
-                <div class="service-icon-box">
-                  <img src="./assets/images/github.png" alt="GitHub icon" width="40">
-                </div>
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">GitHub</h4>
-                  <p class="service-item-text">
-                    Explore my Android development projects
-                  </p>
-                </div>
-              </a>
-            </li>
-            
-            <li class="service-item">
-              <a href="https://www.codechef.com/users/anandsagar0006" target="_blank" class="service-link"> <!-- Add the profile URL here -->
-                <div class="service-icon-box">
-                  <img src="./assets/images/codechef.png" alt="CodeChef icon" width="40">
-                </div>
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">CodeChef</h4>
-                  <p class="service-item-text">
-                    1400+ contest rating—competitive programming achievements
-                  </p>
-                </div>
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Projects</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-           
-            <li class="testimonials-item"data-testimonial-id="2">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/logo.jpg" alt="Rideer" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Rideer</h4>
-                <h5>August 2025 - Present</h5>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Developed a ride-hailing Android app with ride requests, real-time driver tracking, and trip history.
-
-Used Java + Firebase for authentication and live updates.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-           
-           
-            <li class="testimonials-item"data-testimonial-id="2">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/videocalllogo.png" alt="Jessica miller" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Video Call</h4>
-                <h5>September 2024 - October 2024</h5>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    The Video Call App provides seamless video calling capabilities using the
-                     Jitsi SDK. It offers an intuitive interface for users to join calls effortlessly
-                      and integrates Firebase for secure authentication. Focused on optimizing video 
-                      settings for performance and ensuring a smooth, high-quality user experience.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item" data-testimonial-id="1">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/newsdroid.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>News Droid</h4>
-                <h5>June 2024 - July 2024</h5>
-
-                <div class="testimonials-text" data-testimonials-text>
-                   
-                  <p>
-                    The News App uses APIs for real-time updates. It provides seamless, user-friendly access to the latest news. Managed the
-                      project lifecycle, focusing on performance, scalability, and user satisfaction
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item"data-testimonial-id="2">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/music.png" alt="Jessica miller" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>BeatBox</h4>
-                <h5>May 2024 - July 2024</h5>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    The Music App offers seamless music streaming with a vast library and intuitive navigation. It integrates with music APIs for high-quality audio and user-friendly features. Focused on performance, scalability, and delivering an exceptional user experience.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item" data-testimonial-id="3">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/bird.png" alt="Emily evans" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Save Bird</h4>
-                         <h5>May 2024 - July 2024</h5>
-
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Navigate a flying bird, dodging randomly appearing enemy birds. Collect coins that fly across the sky. Avoid collisions to survive and achieve high scores in this engaging and dynamic game.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item" data-testimonial-id="4">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/folder.png" alt="Henry william" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>File Manager</h4>
-                <h5>June 2024 - July 2020</h5>
-
-                
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    The File Manager app provides an intuitive interface for organizing, accessing, and managing files on your device. It supports multiple file types, offers robust search functionality, and features seamless file operations like move, copy, and delete.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container data-modal-id="1", data-modal-id="2", data-modal-id="3", data-modal-id="4">
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime=".testimonials-item " ></time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Skills</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#" class="client-logo">
-                <img src="./assets/images/java.png" alt="client logo">
-
-                
-                <p class="logo-text">Java</p>
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#"  class="client-logo" >
-                <img src="./assets/images/jdbc1.png" alt="client logo">
-                <p class="logo-text">JDBC</p>
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#"  class="client-logo" >
-                <img src="./assets/images/firebase.png" alt="client logo">
-                <p class="logo-text">Firebase</p>
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#"  class="client-logo" >
-                <img src="./assets/images/android studio.png" alt="client logo">
-                <p class="logo-text">Android Studio</p>
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#"    class="client-logo">
-                <img src="./assets/images/mysql.png" alt="client logo">
-                <p class="logo-text">MySQL</p>
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#"  class="client-logo" >
-                <img src="./assets/images/android.png" alt="client logo">
-                <p class="logo-text">Android App Development</p>
-              </a>
-            </li>
-
-           
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">DAV Public School, Bhagalpur</h4>
-
-              <span>2018— 2019</span>
-
-              <p class="timeline-text">
-                Completed 10th grade at DAV Public School.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Goethal's Public School, Bhagalpur</h4>
-
-              <span>2019 — 2021</span>
-
-              <p class="timeline-text">
-                Completed 12th grade at Goethal's Public School.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">LNCT University, Bhopal</h4>
-
-              <span>2021 — 2025</span>
-
-              <p class="timeline-text">
-               Completed B.Tech in Computer Science with a CGPA of 7.71. Focused on software development, data structures & algorithms, and modern technologies such as Java, Android, React.js, and Spring Boot (basic).
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Work and Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            
-                      <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Trainee Engineer</h4>
-              <p>at Evision Technoserve Pvt. Ltd. </p>
-
-              <span>March 2025 — Present</span>
-
-              <p class="timeline-text">
-                Designed responsive and user-friendly UI/UX prototypes in Figma.
-                </p>
-                <p>
-                Developed and implemented frontend components using React.js, integrating with backend APIs
-              </p>
-
-            </li>
-
-
-            
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">App Developer</h4>
-              <p>at Anay Group </p>
-
-              <span>October 2024 — February 2025 </span>
-
-              <p class="timeline-text">
-                Building a dating app with modern UI, user authentication, and real-time features for enhanced user engagement.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">App Developer </h4> 
-              <p>at Bharat intern </p>
-
-              <span>July 2023 - August 2023</span>
-
-              <p class="timeline-text">
-                Worked as an App Developer at Bharat Intern, where I developed various applications and designed their user interfaces. Gained hands-on experience in app development, UI/UX design, and project management, contributing to the creation of functional and visually appealing mobile and web applications.
-              </p>
-
-            </li>
-
-
-           
-
-          </ol>
-
-          
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Projects</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-
-
-
-
-            
-
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Rideer</h4>
-
-              <span>August 2025 — Present</span>
-
-              <p class="timeline-text">
-                Developed a ride-hailing Android app with ride requests, real-time driver tracking, and trip history.
-              </p>
-
-              <p class="timeline-text">
-               Used Java + Firebase for authentication and live updates.
-              </p>
-
-            </li>
-
-
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Video meeting App</h4>
-
-              <span>September 2024 — October 2024</span>
-
-              <p class="timeline-text">
-                Video Meeting is an online platform designed to facilitate virtual meetings and connect multiple participants effectively
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">News Droid</h4>
-
-              <span>June 2024 — July 2024</span>
-
-              <p class="timeline-text">
-                The News App uses APIs for real-time updates. It provides seamless, user-friendly access to the latest news. Managed the project lifecycle, focusing on performance, scalability, and user satisfaction
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Save Bird (Game App)</h4>
-
-              <span>July 2024 — August 2024</span>
-
-              <p class="timeline-text">
-                Navigate a flying bird, dodging randomly appearing enemy birds. Collect coins that fly across the sky. Avoid collisions to survive and achieve high scores in this engaging and dynamic game.
-              </p>
-
-            </li>
-
-          </ol>
-
-          
-
-        </section>
-
-        <section class="skill">
-  <h3 class="h3 skills-title">My Skills</h3>
-
-  <ul class="skills-list content-card">
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">Java</h5>
-        <data value="90">90%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 90%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">Android App Development</h5>
-        <data value="80">80%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 80%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">JDBC</h5>
-        <data value="75">75%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 75%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">OOP (Object-Oriented Programming)</h5>
-        <data value="80">80%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 80%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">Firebase</h5>
-        <data value="85">85%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 85%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">MySQL</h5>
-        <data value="80">80%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 80%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">DBMS</h5>
-        <data value="75">75%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 75%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">Computer Networks</h5>
-        <data value="70">70%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 70%;"></div>
-      </div>
-    </li>
-
-    <li class="skills-item">
-      <div class="title-wrapper">
-        <h5 class="h5">Operating System</h5>
-        <data value="75">75%</data>
-      </div>
-      <div class="skill-progress-bg">
-        <div class="skill-progress-fill" style="width: 75%;"></div>
-      </div>
-    </li>
-
+<!-- ── NAV ── -->
+<nav class="nav" id="navbar">
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-bracket">[</span>AS<span class="nav-logo-bracket">]</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about"      class="nav-link">About</a></li>
+    <li><a href="#skills"     class="nav-link">Skills</a></li>
+    <li><a href="#experience" class="nav-link">Experience</a></li>
+    <li><a href="#projects"   class="nav-link">Projects</a></li>
+    <li><a href="#education"  class="nav-link">Education</a></li>
+    <li><a href="#contact"    class="nav-link">Contact</a></li>
+    <li><a href="./assets/images/Anand_B.Tech_CSE.pdf" target="_blank" class="nav-resume">Resume ↗</a></li>
   </ul>
-</section>
-
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="projects" data-page="projects">
-
-        <header>
-          <h2 class="h2 article-title">Projects</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-             
-            </li>
-
-            <li class="filter-item">
-            
-            </li>
-
-            <li class="filter-item">
-             
-            </li>
-
-            <li class="filter-item">
-             
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <!-- <div class="select-value" data-selecct-value>Select category</div> -->
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                
-              </li>
-
-              <li class="select-item">
-                
-              </li>
-
-              <li class="select-item">
-              
-              </li>
-
-              <li class="select-item">
-                
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-           
-                        <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/anandsagar6/video-call">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/logo.jpg" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Rideer</h3>
-
-                
-
-              </a>
-            </li>
-
-
-             <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/anandsagar6/video-call">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/videocalllogo.png" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Video Call</h3>
-
-                
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/anandsagar6/NewsDroid">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/newsdroid.png" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">News Droid</h3>
-
-                
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/anandsagar6/Music_Player">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/music.png" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">BeatBox</h3>
-
-                
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="https://github.com/anandsagar6/Angry-Bird">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/bird.png" alt="fundo" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Save Bird</h3>
-
-               
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="https://github.com/anandsagar6/File_Manager">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/folder.png" alt="brawlhalla" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">File Manager</h3>
-
-               
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="https://github.com/anandsagar6/Quiz_App">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/quiz.png" alt="dsm." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Quiz App</h3>
-
-               
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="https://github.com/anandsagar6/Conveter_App">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/money.png" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Currency Convertor</h3>
-
-              
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/anandsagar6/Temperature_Converter">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/temperature.png" alt="summary" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">temperature Analyzer</h3>
-
-             
-
-              </a>
-            </li>
-
-           
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #BLOG
-      -->
-
-     
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d384291.5639417666!2d77.63093950000001!3d12.953997400000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e1!3m2!1sen!2sin!4v1755962558524!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="mailto:anandsagar0006@gmail.com" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
+ <button class="mobile-menu-close" id="menuClose" aria-label="Close Menu">
+    &times;
+</button>
+  <a href="#about"      class="mob-link">About</a>
+  <a href="#skills"     class="mob-link">Skills</a>
+  <a href="#experience" class="mob-link">Experience</a>
+  <a href="#projects"   class="mob-link">Projects</a>
+  <a href="#education"  class="mob-link">Education</a>
+  <a href="#contact"    class="mob-link">Contact</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-right-bg" aria-hidden="true"></div>
+  <div class="hero-glow"     aria-hidden="true"></div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-status">
+      <span class="hero-status-dot" aria-hidden="true"></span>
+      ✨ Full Stack Developer @ Innovative DigiTech Services Pvt. Ltd.
     </div>
 
-  </main>
+    <h1 class="hero-name">
+      Anand<br>
+      <span class="hero-name-accent">Sagar.</span>
+    </h1>
 
-  <!--
-    - custom js link
-  -->
-  <script src="script.js"></script>
+    <p class="hero-role">
+      <span>Full Stack</span> Developer
+    </p>
 
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <p class="hero-desc">
+      I build scalable web applications and enterprise solutions using React.js, Java, Spring Boot, Hibernate, and Microservices. Currently working as a Full Stack Developer building job search and recruitment platforms.
+    </p>
 
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">
+        View Projects
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <p class="hero-stat-num">9<span>+</span></p>
+        <p class="hero-stat-label">Projects shipped</p>
+      </div>
+      <div>
+        <p class="hero-stat-num">3</p>
+        <p class="hero-stat-label">Internships</p>
+      </div>
+      <div>
+        <p class="hero-stat-num">1600<span>+</span></p>
+        <p class="hero-stat-label">LeetCode rating</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — Terminal -->
+  <div class="hero-right">
+    <div class="terminal-float">
+    <div class="terminal" role="img" aria-label="Java code snippet showing Anand Sagar's developer profile">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">AnandSagar.java</span>
+      </div>
+      <div class="terminal-body" id="terminalBody"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<section class="section" id="about">
+  <p class="section-tag reveal">About</p>
+  <h2 class="section-h reveal d1">Turning complex problems<br>into elegant apps.</h2>
+
+  <div class="about-grid">
+    <div class="about-img-outer reveal d1">
+      <div class="about-img-frame">
+        <img
+          src="./assets/images/Profile.jpg"
+          alt="Anand Sagar"
+          onerror="this.src='https://ui-avatars.com/api/?name=Anand+Sagar&background=1d1e28&color=e8b84b&size=600&bold=true&font-size=0.33'" />
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-n">9+</span>
+        <span class="about-badge-l">PROJECTS</span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <h3 class="reveal">Passionate about building things that work beautifully.</h3>
+      <p class="reveal d1">
+        I'm a Full Stack Developer with experience building scalable web applications using Java, Spring Boot, React.js, Hibernate, and Microservices architecture. Currently working on enterprise-grade job search and recruitment platforms, developing both frontend and backend solutions with a focus on performance, maintainability, and user experience.
+      </p>
+      <p class="reveal d2">
+        With hands-on internship experience across three companies and a strong foundation in computer science, I bridge the gap between theory and production-grade code. I care deeply about performance, maintainability, and meaningful interfaces that real users love.
+      </p>
+      <div class="about-facts reveal d3">
+        <div class="fact">
+          <p class="fact-l">Location</p>
+          <p class="fact-v">Hyderabad, India</p>
+        </div>
+        <div class="fact">
+          <p class="fact-l">Degree</p>
+          <p class="fact-v">B.Tech CSE — CGPA 7.71</p>
+        </div>
+        <div class="fact">
+          <p class="fact-l">Birthday</p>
+          <p class="fact-v">6 January 2004</p>
+        </div>
+        <div class="fact">
+          <p class="fact-l">Status</p>
+          <p class="fact-v" style="color:var(--emerald)">● Open to work</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     SKILLS
+════════════════════════════════════════ -->
+<div class="skills-bg" id="skills">
+  <div class="skills-inner">
+    <p class="section-tag reveal">Technical Skills</p>
+    <h2 class="section-h reveal d1">What I work with</h2>
+    <p class="section-sub reveal d2">Technologies I've used to ship real products — from mobile to backend to database.</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     EXPERIENCE
+════════════════════════════════════════ -->
+<section class="section" id="experience">
+  <p class="section-tag reveal">Experience</p>
+  <h2 class="section-h reveal d1">Where I've worked</h2>
+
+  <div class="exp-layout reveal d2">
+    <div class="exp-tabs" id="expTabs">
+      <button class="exp-tab active" data-exp="0">Innovative DigiTech</button>
+      <button class="exp-tab" data-exp="1">Evision Technoserve</button>
+      <button class="exp-tab"        data-exp="1">Anay Group</button>
+      <button class="exp-tab"        data-exp="2">Bharat Intern</button>
+    </div>
+    <div class="exp-panels" id="expPanels">
+      <div class="exp-panel active">
+        <p class="exp-title">Full Stack Developer</p>
+        <p class="exp-org">Innovative DigiTech Service Pvt. Ltd.</p>
+        <p class="exp-date">DECEMBER 2025 — PRESENT</p>
+        <ul class="exp-points">
+          <li class="exp-point">Developing a large-scale Job Search Portal using React.js and Java.</li>
+          <li class="exp-point">Building responsive user interfaces and integrating REST APIs.</li>
+          <li class="exp-point">Developing backend services using Spring Boot, Hibernate, and Microservices.</li>
+          <li class="exp-point">Implementing CI/CD pipelines and version control workflows.</li>
+          <li class="exp-point">Collaborating with product and engineering teams to deliver scalable recruitment solutions.</li>
+        </ul>
+      </div>
+
+      <div class="exp-panel">
+        <p class="exp-title">Trainee Engineer</p>
+        <p class="exp-org">Evision Technoserve Pvt. Ltd.</p>
+        <p class="exp-date">MARCH 2025 — PRESENT</p>
+        <ul class="exp-points">
+          <li class="exp-point">Designed responsive and user-friendly UI/UX prototypes in Figma for client-facing products.</li>
+          <li class="exp-point">Developed and implemented React.js frontend components, integrating them with backend REST APIs.</li>
+          <li class="exp-point">Collaborated with senior engineers to ship features on tight delivery timelines.</li>
+        </ul>
+      </div>
+      <div class="exp-panel">
+        <p class="exp-title">App Developer</p>
+        <p class="exp-org">Anay Group</p>
+        <p class="exp-date">OCTOBER 2024 — FEBRUARY 2025</p>
+        <ul class="exp-points">
+          <li class="exp-point">Built a modern dating app with real-time matching, secure user authentication, and push notifications.</li>
+          <li class="exp-point">Implemented Firebase Realtime Database for live chat and presence features.</li>
+          <li class="exp-point">Delivered a polished Android UI with smooth transitions and optimised scroll performance.</li>
+        </ul>
+      </div>
+      <div class="exp-panel">
+        <p class="exp-title">App Developer Intern</p>
+        <p class="exp-org">Bharat Intern</p>
+        <p class="exp-date">JULY 2023 — AUGUST 2023</p>
+        <ul class="exp-points">
+          <li class="exp-point">Developed multiple Android applications as part of a structured internship program.</li>
+          <li class="exp-point">Designed mobile UI layouts and implemented core app logic in Java.</li>
+          <li class="exp-point">Gained foundational experience in project lifecycle management and agile workflows.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════ -->
+<section class="section" id="projects">
+  <p class="section-tag reveal">Projects</p>
+  <h2 class="section-h reveal d1">Things I've built</h2>
+  <p class="section-sub reveal d2">From ride-hailing to game engines — a selection of real shipped work.</p>
+
+  <div class="projects-grid">
+    <!-- Featured -->
+    <div class="proj-featured reveal d1">
+      <div class="proj-featured-visual">
+        <div class="proj-icon-lg">
+          <img src="https://img.icons8.com/fluency/96/car.png" alt="Rideer app icon" />
+        </div>
+      </div>
+      <div class="proj-featured-info">
+        <p class="proj-badge">Featured Project</p>
+        <h3 class="proj-title-lg">Rideer</h3>
+        <p class="proj-desc-lg">A full-featured ride-hailing Android application with real-time driver tracking, ride request management, trip history, and Firebase-powered live location updates. Built to production standards with secure auth flows.</p>
+        <div class="proj-stack">
+          <span class="tag">Java</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Android</span>
+          <span class="tag">Google Maps API</span>
+          <span class="tag">Realtime DB</span>
+        </div>
+        <a href="https://github.com/anandsagar6" target="_blank" rel="noopener" class="proj-link">
+          View on GitHub →
+        </a>
+      </div>
+    </div>
+
+    <!-- Project cards -->
+    <div class="proj-cards" id="projectCards"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     EDUCATION
+════════════════════════════════════════ -->
+<section class="section" id="education">
+  <p class="section-tag reveal">Education</p>
+  <h2 class="section-h reveal d1">Academic background</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal d1">
+      <p class="edu-year">2021 — 2025</p>
+      <p class="edu-inst">LNCT University, Bhopal</p>
+      <p class="edu-deg">B.Tech in Computer Science &amp; Engineering<br>CGPA: 7.71 — specialised in software development, DSA, Java &amp; Android.</p>
+    </div>
+    <div class="edu-card reveal d2">
+      <p class="edu-year">2019 — 2021</p>
+      <p class="edu-inst">Goethal's Public School, Bhagalpur</p>
+      <p class="edu-deg">Higher Secondary (12th Grade)<br>Science stream with computer science focus.</p>
+    </div>
+    <div class="edu-card reveal d3">
+      <p class="edu-year">2018 — 2019</p>
+      <p class="edu-inst">DAV Public School, Bhagalpur</p>
+      <p class="edu-deg">Secondary School (10th Grade)<br>Strong foundation in mathematics and science.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     PROFILES
+════════════════════════════════════════ -->
+<section class="section">
+  <p class="section-tag reveal">Online Presence</p>
+  <h2 class="section-h reveal d1">Find me online</h2>
+  <div class="profiles-grid">
+    <a href="https://www.linkedin.com/in/anandsagar0006/" target="_blank" rel="noopener" class="profile-card reveal d1">
+      <div class="profile-ico">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" />
+      </div>
+      <p class="profile-name">LinkedIn</p>
+      <p class="profile-stat">Professional network</p>
+    </a>
+    <a href="https://github.com/anandsagar6" target="_blank" rel="noopener" class="profile-card reveal d2">
+      <div class="profile-ico" style="background:#0d1117;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#c9d1d9" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </div>
+      <p class="profile-name">GitHub</p>
+      <p class="profile-stat">Android projects</p>
+    </a>
+    <a href="https://leetcode.com/u/anandsagar0006/" target="_blank" rel="noopener" class="profile-card reveal d3">
+      <div class="profile-ico" style="background:#1a1a1a;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffa116" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+      </div>
+      <p class="profile-name">LeetCode</p>
+      <p class="profile-stat" style="color:var(--gold2)">1600+ rating</p>
+    </a>
+    <a href="https://www.codechef.com/users/anandsagar0006" target="_blank" rel="noopener" class="profile-card reveal d4">
+      <div class="profile-ico" style="background:#5b4638;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#f7941d" aria-hidden="true"><path d="M11.258.009C5.175.009.22 4.857.22 10.806c0 2.966 1.228 5.653 3.207 7.609L.428 21.92l3.535.07 1.76-2.84a11.04 11.04 0 0 0 5.535 1.48c6.083 0 11.039-4.848 11.039-10.824C22.297 4.857 17.341.01 11.258.01zm0 1.962c4.988 0 9.04 3.965 9.04 8.854s-4.052 8.854-9.04 8.854a9.041 9.041 0 0 1-4.666-1.294l3.558-5.741-1.698-1.052-3.59 5.793a8.773 8.773 0 0 1-2.644-6.316c0-4.889 4.053-8.098 9.04-8.098z"/></svg>
+      </div>
+      <p class="profile-name">CodeChef</p>
+      <p class="profile-stat" style="color:var(--emerald)">1400+ rating</p>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<div class="contact-bg" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-tag">Contact</p>
+      <h2 class="contact-headline">Let's build<br>something <span>great</span><br>together.</h2>
+      <p class="contact-intro">Whether you have a project in mind, a role to fill, or just want to say hello — I'd love to hear from you. I typically respond within 24 hours.</p>
+      <div class="contact-links">
+        <a href="mailto:anandsagar0006@gmail.com" class="c-link">
+          <div class="c-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <p class="c-link-label">Email</p>
+            <p class="c-link-val">anandsagar0006@gmail.com</p>
+          </div>
+          <span class="c-link-arrow">→</span>
+        </a>
+        <a href="tel:+918102380197" class="c-link">
+          <div class="c-link-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div>
+            <p class="c-link-label">Phone</p>
+            <p class="c-link-val">+91 8102380197</p>
+          </div>
+          <span class="c-link-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/anandsagar0006/" target="_blank" rel="noopener" class="c-link">
+          <div class="c-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <p class="c-link-label">LinkedIn</p>
+            <p class="c-link-val">linkedin.com/in/anandsagar0006</p>
+          </div>
+          <span class="c-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Name</label>
+            <input type="text" id="fname" name="fullname" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" placeholder="Tell me about your project or opportunity…" required></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="formBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 Anand Sagar — Designed &amp; built with precision.</p>
+    <div class="footer-links">
+      <a href="https://github.com/anandsagar6" target="_blank" rel="noopener" class="footer-link" title="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/anandsagar0006/" target="_blank" rel="noopener" class="footer-link" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="mailto:anandsagar0006@gmail.com" class="footer-link" title="Email">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script>
+/* ── TERMINAL TYPEWRITER ── */
+(function () {
+const lines = [
+  { type: 'cmt', raw: '// Full Stack Developer' },
+
+  { type: 'code', raw: '<span class="kw">public class</span> <span class="cls">AnandSagar</span> {' },
+
+  { type: 'code', raw: '  <span class="kw">String</span> name = <span class="str">"Anand Sagar"</span>;' },
+
+  { type: 'code', raw: '  <span class="kw">String</span> role = <span class="str">"Full Stack Developer"</span>;' },
+
+  { type: 'code', raw: '  <span class="kw">String</span> company = <span class="str">"Innovative DigiTech"</span>;' },
+
+  { type: 'blank' },
+
+  { type: 'code', raw: '  <span class="cls">String</span>[] <span class="fn">getStack</span>() {' },
+
+  { type: 'code', raw: '    <span class="kw">return new</span> <span class="cls">String</span>[] {' },
+
+  { type: 'code', raw: '      <span class="str">"Java"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"Spring Boot"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"React.js"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"Hibernate"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"Microservices"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"REST APIs"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"MySQL"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"Docker"</span>,' },
+
+  { type: 'code', raw: '      <span class="str">"CI/CD"</span>' },
+
+  { type: 'code', raw: '    };' },
+
+  { type: 'code', raw: '  }' },
+
+  { type: 'blank' },
+
+  { type: 'code', raw: '  <span class="kw">boolean</span> <span class="fn">isAvailable</span>() {' },
+
+  { type: 'code', raw: '    <span class="kw">return true</span>; <span class="cmt">// hire me ✓</span>' },
+
+  { type: 'code', raw: '  }' },
+
+  { type: 'code', raw: '}' }
+];
+
+
+  const body = document.getElementById('terminalBody');
+  let li = 0;
+
+  function nextLine() {
+    if (li >= lines.length) {
+      const cur = document.createElement('span');
+      cur.className = 'cursor';
+      if (body.lastElementChild) body.lastElementChild.appendChild(cur);
+      return;
+    }
+    const l = lines[li];
+    const row = document.createElement('div');
+    const num = document.createElement('span');
+    num.className = 'ln';
+    num.textContent = li + 1;
+    row.appendChild(num);
+    body.appendChild(row);
+
+    if (l.type === 'blank') { li++; setTimeout(nextLine, 55); return; }
+
+    const span = document.createElement('span');
+    row.appendChild(span);
+
+    const stripped = l.raw.replace(/<[^>]+>/g, '');
+    let ci = 0;
+
+    function tick() {
+      ci++;
+      let shown = 0, result = '';
+      for (let i = 0; i < l.raw.length; i++) {
+        if (l.raw[i] === '<') {
+          let tag = '';
+          while (l.raw[i] !== '>' && i < l.raw.length) tag += l.raw[i++];
+          tag += '>'; result += tag;
+        } else {
+          if (shown < ci) { result += l.raw[i]; shown++; }
+          else break;
+        }
+      }
+      span.innerHTML = result;
+      if (ci < stripped.length) setTimeout(tick, 26);
+      else { li++; setTimeout(nextLine, 70); }
+    }
+    tick();
+  }
+  setTimeout(nextLine, 1000);
+})();
+
+/* ── SKILLS ── */
+(function () {
+  const skills = [
+    { name:'Java',              level:90, tag:'Core Language',        icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
+    { name:'Android SDK',       level:82, tag:'Mobile',               icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg' },
+    { name:'Firebase',          level:85, tag:'Backend-as-a-Service', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' },
+    { name:'MySQL',             level:78, tag:'Database',             icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+    { name:'JDBC',              level:75, tag:'DB Connectivity',      icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
+    { name:'React.js',          level:65, tag:'Frontend',             icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+    { name:'Spring Boot',       level:55, tag:'Backend Framework',    icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
+    { name:'Figma',             level:70, tag:'UI / UX Design',       icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
+    { name:'Git & GitHub',      level:80, tag:'Version Control',      icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
+  ];
+  const grid = document.getElementById('skillsGrid');
+  skills.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'skill-card reveal';
+    el.innerHTML = `
+      <div class="skill-head">
+        <div class="skill-ico"><img src="${s.icon}" alt="${s.name}" loading="lazy" onerror="this.style.display='none'"></div>
+        <div>
+          <p class="skill-name">${s.name}</p>
+          <p class="skill-tag">${s.tag}</p>
+        </div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-w="${s.level}"></div></div>
+    `;
+    grid.appendChild(el);
+  });
+
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting)
+        e.target.querySelectorAll('.skill-bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-card').forEach(c => barObs.observe(c));
+})();
+
+/* ── PROJECTS ── */
+(function () {
+  const cards = [
+    { name:'Video Call',         date:'Sep–Oct 2024', desc:'Real-time video calling via Jitsi SDK with Firebase auth and optimised stream settings for smooth calls.',      stack:['Java','Jitsi SDK','Firebase'],       link:'https://github.com/anandsagar6/video-call',              icon:'https://img.icons8.com/fluency/96/video-call.png' },
+    { name:'News Droid',         date:'Jun–Jul 2024', desc:'News aggregator fetching live headlines via News API with category filters and an offline reading mode.',        stack:['Java','REST API','Android'],         link:'https://github.com/anandsagar6/NewsDroid',               icon:'https://img.icons8.com/fluency/96/news.png' },
+    { name:'BeatBox',            date:'May–Jul 2024', desc:'Music player with streaming, playlist management, and custom audio visualiser animations.',                     stack:['Java','MediaPlayer','API'],          link:'https://github.com/anandsagar6/Music_Player',            icon:'https://img.icons8.com/fluency/96/music.png' },
+    { name:'Save Bird',          date:'May–Jul 2024', desc:'Arcade-style Android game: navigate a bird through obstacles, collect coins, and chase high scores.',           stack:['Java','Game Loop','Canvas'],         link:'https://github.com/anandsagar6/Angry-Bird',              icon:'https://img.icons8.com/fluency/96/bird.png' },
+    { name:'File Manager',       date:'Jun–Jul 2024', desc:'Full-featured file manager supporting multi-type files, search, move, copy, delete, and rename.',               stack:['Java','File I/O','Android'],         link:'https://github.com/anandsagar6/File_Manager',            icon:'https://img.icons8.com/fluency/96/folder.png' },
+    { name:'Quiz App',           date:'2024',         desc:'Quiz app with multiple categories, score tracking, countdown timer, and a leaderboard system.',                 stack:['Java','SQLite','Android'],           link:'https://github.com/anandsagar6/Quiz_App',                icon:'https://img.icons8.com/fluency/96/quiz.png' },
+    { name:'Currency Converter', date:'2024',         desc:'Live exchange rate conversion with 150+ currencies, historical chart view, and offline caching.',               stack:['Java','REST API','Charts'],          link:'https://github.com/anandsagar6/Conveter_App',            icon:'https://img.icons8.com/fluency/96/currency-exchange.png' },
+    { name:'Temp Analyzer',      date:'2024',         desc:'Multi-unit temperature conversion with live sensor reading support and a visual analytics dashboard.',          stack:['Java','Sensors','Android'],          link:'https://github.com/anandsagar6/Temperature_Converter',   icon:'https://img.icons8.com/fluency/96/temperature.png' },
+  ];
+  const container = document.getElementById('projectCards');
+  cards.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = `proj-card reveal d${(i % 2) + 1}`;
+    el.innerHTML = `
+      <div class="proj-card-icon"><img src="${p.icon}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'"></div>
+      <h3 class="proj-card-title">${p.name}</h3>
+      <p class="proj-card-desc">${p.desc}</p>
+      <div class="proj-stack">${p.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="proj-card-foot">
+        <span class="proj-card-date">${p.date}</span>
+        <a href="${p.link}" target="_blank" rel="noopener" class="proj-card-link">GitHub →</a>
+      </div>
+    `;
+    container.appendChild(el);
+  });
+})();
+
+/* ── EXPERIENCE TABS ── */
+document.querySelectorAll('.exp-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const idx = tab.dataset.exp;
+    document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.exp-panel')[idx].classList.add('active');
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── NAVBAR ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+/* ── MOBILE MENU ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose  = document.getElementById('menuClose');
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+/* ── FORM ── */
+const form    = document.getElementById('contactForm');
+const formBtn = document.getElementById('formBtn');
+form.addEventListener('input', () => { formBtn.disabled = !form.checkValidity(); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(form);
+  window.location.href = `mailto:anandsagar0006@gmail.com?subject=Portfolio Inquiry from ${data.get('fullname')}&body=${encodeURIComponent(data.get('message'))}`;
+});
+</script>
 </body>
-
 </html>
