@@ -169,6 +169,25 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
 }
 
+/* 3D animated background canvas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: heroCanvasIn 2s ease 0.3s forwards;
+  /* Concentrate the sphere in the open center, softly
+     fading before it reaches the text or the terminal. */
+  -webkit-mask-image: radial-gradient(ellipse 46% 70% at 52% 48%, black 30%, rgba(0,0,0,0.35) 62%, transparent 80%);
+          mask-image: radial-gradient(ellipse 46% 70% at 52% 48%, black 30%, rgba(0,0,0,0.35) 62%, transparent 80%);
+}
+@keyframes heroCanvasIn {
+  to { opacity: 1; }
+}
+
 /* Left half */
 .hero-left {
   padding: 140px 64px 80px 56px;
@@ -342,6 +361,7 @@ img { display: block; max-width: 100%; }
   animation: floatY 7s ease-in-out infinite;
   width: 100%;
   max-width: 520px;
+  perspective: 1000px;
 }
 .terminal {
   width: 100%;
@@ -354,6 +374,15 @@ img { display: block; max-width: 100%; }
     0 0 0 1px rgba(255,255,255,0.03),
     0 32px 80px rgba(0,0,0,0.7),
     0 0 60px rgba(232,184,75,0.05);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+.terminal:hover {
+  box-shadow:
+    0 0 0 1px rgba(232,184,75,0.15),
+    0 40px 90px rgba(0,0,0,0.75),
+    0 0 90px rgba(232,184,75,0.12);
 }
 .terminal-bar {
   background: var(--deep);
@@ -983,6 +1012,12 @@ footer {
   .hero { grid-template-columns: 1fr; }
   .hero-left { padding: 120px 28px 60px; }
   .hero-right { padding: 40px 28px 80px; }
+  .hero-canvas {
+    animation: heroCanvasIn 2s ease 0.3s forwards;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 45%);
+  }
+  @keyframes heroCanvasIn { to { opacity: 0.6; } }
   .exp-layout { grid-template-columns: 1fr; }
   .exp-tabs {
     display: flex; border-right: none;

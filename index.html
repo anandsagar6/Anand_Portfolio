@@ -48,6 +48,7 @@
      HERO
 ════════════════════════════════════════ -->
 <section class="hero" id="home">
+  <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-right-bg" aria-hidden="true"></div>
   <div class="hero-glow"     aria-hidden="true"></div>
 
@@ -440,7 +441,202 @@
 <!-- ════════════════════════════════════════
      SCRIPTS
 ════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* ══════════════════════════════════════════
+   3D HERO SCENE  (Three.js)
+   A slowly rotating sphere built from the
+   developer's real tech stack — each keyword
+   is a glowing label orbiting in 3D space,
+   like a living tag-cloud globe. Labels facing
+   the viewer glow gold; those behind dim and
+   recede. Reacts to cursor. This is personal
+   to Anand's stack, not a generic particle field.
+══════════════════════════════════════════ */
+(function () {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const hero = document.getElementById('home');
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(55, hero.clientWidth / hero.clientHeight, 0.1, 100);
+  camera.position.z = 18;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(hero.clientWidth, hero.clientHeight);
+
+  const world = new THREE.Group();
+  scene.add(world);
+
+  /* ── The stack (Anand's real technologies) ── */
+  const WORDS = [
+    'Java', 'Spring Boot', 'React.js', 'Hibernate', 'Microservices',
+    'REST APIs', 'MySQL', 'Docker', 'CI/CD', 'Firebase', 'Android',
+    'JDBC', 'Git', 'Kotlin', 'Redux', 'Node.js', 'Maven', 'JUnit',
+    'Kafka', 'Redis', 'Linux', 'Figma',
+  ];
+
+  /* Build a text sprite for each word */
+  function makeLabel(text) {
+    const pad = 24, fontSize = 64;
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    ctx.font = `600 ${fontSize}px 'Fira Code', monospace`;
+    const w = ctx.measureText(text).width;
+    c.width = w + pad * 2;
+    c.height = fontSize + pad * 2;
+    // redraw after resize
+    ctx.font = `600 ${fontSize}px 'Fira Code', monospace`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f5d07a';
+    ctx.shadowColor = 'rgba(232,184,75,0.55)';
+    ctx.shadowBlur = 18;
+    ctx.fillText(text, c.width / 2, c.height / 2);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.needsUpdate = true;
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+    const sp = new THREE.Sprite(mat);
+    const scale = 0.019;
+    sp.scale.set(c.width * scale, c.height * scale, 1);
+    return sp;
+  }
+
+  /* Distribute words evenly on a sphere (Fibonacci lattice) */
+  const R = 8.4;
+  const N = WORDS.length;
+  const sprites = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2;          // 1 → -1
+    const rad = Math.sqrt(1 - y * y);
+    const theta = Math.PI * (3 - Math.sqrt(5)) * i;
+    const x = Math.cos(theta) * rad;
+    const z = Math.sin(theta) * rad;
+    const sp = makeLabel(WORDS[i]);
+    sp.position.set(x * R, y * R, z * R);
+    world.add(sp);
+    sprites.push(sp);
+  }
+
+  /* Faint core glow */
+  const glow = new THREE.Mesh(
+    new THREE.SphereGeometry(R * 0.55, 32, 32),
+    new THREE.MeshBasicMaterial({ color: 0xe8b84b, transparent: true, opacity: 0.04 })
+  );
+  world.add(glow);
+
+  /* Thin orbit ring for structure */
+  const ringGeo = new THREE.RingGeometry(R * 1.02, R * 1.03, 96);
+  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
+    color: 0xe8b84b, transparent: true, opacity: 0.12, side: THREE.DoubleSide,
+  }));
+  ring.rotation.x = Math.PI / 2.3;
+  world.add(ring);
+
+  /* Ambient dust for depth */
+  const DUST = 180;
+  const dg = new THREE.BufferGeometry();
+  const dp = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    dp[i*3]   = (Math.random() - 0.5) * 40;
+    dp[i*3+1] = (Math.random() - 0.5) * 28;
+    dp[i*3+2] = (Math.random() - 0.5) * 18 - 6;
+  }
+  dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({
+    color: 0xf5d07a, size: 0.05, transparent: true, opacity: 0.3, sizeAttenuation: true,
+  }));
+  scene.add(dust);
+
+  /* ── Interaction ── */
+  const target = { x: 0, y: 0 }, cur = { x: 0.15, y: -0.1 };
+  window.addEventListener('pointermove', e => {
+    target.x = (e.clientX / window.innerWidth - 0.5) * 2;
+    target.y = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  let scrollY = 0;
+  window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+
+  const clock = new THREE.Clock();
+  const worldPos = new THREE.Vector3();
+  function frame() {
+    requestAnimationFrame(frame);
+    const dt = clock.getDelta();
+
+    cur.x += (target.x - cur.x) * 0.05;
+    cur.y += (target.y - cur.y) * 0.05;
+
+    /* auto-rotate on Y, gentle cursor steer on X, and a small
+       extra yaw nudge from the cursor's horizontal position */
+    if (!reduce) world.rotation.y += dt * 0.12;
+    world.rotation.y += cur.x * 0.004;
+    world.rotation.x += ((-cur.y * 0.35) - world.rotation.x) * 0.05;
+
+    dust.rotation.y += dt * 0.03;
+
+    /* depth-based fade: words at the front glow, words behind recede */
+    for (const sp of sprites) {
+      sp.getWorldPosition(worldPos);
+      const depth = (worldPos.z + R) / (2 * R);       // 0 (back) → 1 (front)
+      const o = 0.12 + depth * depth * 0.88;
+      sp.material.opacity = o;
+      const s0 = sp.userData.baseScale || (sp.userData.baseScale = { x: sp.scale.x, y: sp.scale.y });
+      const k = 0.72 + depth * 0.4;
+      sp.scale.set(s0.x * k, s0.y * k, 1);
+    }
+
+    camera.position.x += ((cur.x * 1.1) - camera.position.x) * 0.04;
+    camera.position.y += ((-cur.y * 0.8) - camera.position.y) * 0.04;
+    camera.position.z = 18 + Math.min(scrollY, 700) * 0.006;
+    camera.lookAt(scene.position);
+
+    renderer.render(scene, camera);
+  }
+  frame();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = hero.clientWidth / hero.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(hero.clientWidth, hero.clientHeight);
+  }, { passive: true });
+
+  /* Re-render labels once the mono web font is actually loaded,
+     otherwise the first paint uses a fallback face. */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.load("600 64px 'Fira Code'").then(() => {
+      sprites.forEach((sp, i) => {
+        const fresh = makeLabel(WORDS[i]);
+        sp.material.map.dispose();
+        sp.material.map = fresh.material.map;
+        sp.material.needsUpdate = true;
+      });
+    }).catch(() => {});
+  }
+})();
+
+/* ── TERMINAL 3D TILT ── */
+(function () {
+  const wrap = document.querySelector('.terminal-float');
+  const term = document.querySelector('.terminal');
+  if (!wrap || !term) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.addEventListener('pointermove', e => {
+    const r = wrap.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    term.style.transform = `perspective(1000px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg) translateZ(8px)`;
+  });
+  wrap.addEventListener('pointerleave', () => {
+    term.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) translateZ(0)';
+  });
+})();
+
 /* ── TERMINAL TYPEWRITER ── */
 (function () {
 const lines = [
