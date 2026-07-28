@@ -1049,3 +1049,146 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, .terminal { animation: none !important; transition: none !important; }
 }
+/* ═══════════════════════════════════════════════════════════════
+   3D ENHANCEMENT LAYER  (appended)
+   Adds depth, interactive pointer-tilt, parallax float and glare
+   to cards + hero — without altering the existing base design.
+════════════════════════════════════════════════════════════════ */
+
+/* Give card grids a shared 3D viewing frustum so children tilt in real depth */
+.skills-grid,
+.proj-cards,
+.edu-grid,
+.profiles-grid,
+.projects-grid { perspective: 1400px; }
+
+/* Base state for every tilt-enabled card */
+.skill-card,
+.proj-card,
+.edu-card,
+.profile-card,
+.proj-featured {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.5s var(--ease);
+}
+
+/* JS sets --rx/--ry/--tz live; these vars drive a genuine 3D tilt.
+   Defaults keep things flat until pointer engages. */
+.tilt3d {
+  --rx: 0deg; --ry: 0deg; --tz: 0px; --mx: 50%; --my: 50%;
+  transform:
+    perspective(1400px)
+    rotateX(var(--rx))
+    rotateY(var(--ry))
+    translateZ(var(--tz));
+}
+
+.tilt3d.tilt-active {
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(232,184,75,0.18);
+  border-color: rgba(232,184,75,0.4) !important;
+}
+
+/* Moving glare/sheen that follows the cursor across the card surface */
+.tilt3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx) var(--my),
+    rgba(245,208,122,0.14),
+    rgba(245,208,122,0.04) 40%,
+    transparent 68%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+  z-index: 3;
+}
+.tilt3d.tilt-active::after { opacity: 1; }
+
+/* Ensure inner content sits above the glare and lifts toward viewer */
+.skill-head,
+.skill-bar-bg,
+.proj-card-icon,
+.proj-card-title,
+.proj-card-desc,
+.proj-stack,
+.proj-card-foot,
+.edu-year,
+.edu-inst,
+.edu-deg,
+.profile-ico,
+.profile-name,
+.profile-stat { position: relative; z-index: 4; }
+
+/* Icons pop forward in Z for a layered, floating feel on hover */
+.proj-card-icon,
+.profile-ico,
+.skill-ico {
+  transition: transform 0.5s var(--ease);
+  transform: translateZ(0);
+}
+.tilt3d.tilt-active .proj-card-icon,
+.tilt3d.tilt-active .profile-ico,
+.tilt3d.tilt-active .skill-ico { transform: translateZ(38px); }
+
+.tilt3d.tilt-active .proj-card-title,
+.tilt3d.tilt-active .profile-name,
+.tilt3d.tilt-active .skill-name { transform: translateZ(22px); }
+
+/* ── Parallax float: subtle idle drift so the page feels alive ── */
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) translateZ(0); }
+  50%      { transform: translateY(-9px) translateZ(0); }
+}
+.float-3d { animation: float3d 6s ease-in-out infinite; }
+.float-3d.delay-1 { animation-delay: -2s; }
+.float-3d.delay-2 { animation-delay: -4s; }
+
+/* ── 3D depth entrance for revealed cards ── */
+.reveal.reveal-3d {
+  opacity: 0;
+  transform: perspective(1400px) rotateX(14deg) translateY(40px) translateZ(-60px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+.reveal.reveal-3d.visible {
+  opacity: 1;
+  transform: perspective(1400px) rotateX(0) translateY(0) translateZ(0);
+}
+
+/* ── About image: stronger 3D frame with parallax layers ── */
+.about-img-outer { perspective: 1200px; }
+.about-img-frame {
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.about-img-frame.tilt-active {
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8);
+}
+.about-img-frame.tilt-active img { transform: translateZ(30px) scale(1.04); }
+.about-img-frame img { transition: transform 0.6s var(--ease), filter 0.4s; }
+.about-badge { transform: translateZ(60px); transition: transform 0.6s var(--ease); }
+
+/* ── Terminal already tilts; deepen its shadow when active ── */
+.terminal { transition: transform 0.25s var(--ease2), box-shadow 0.5s var(--ease); }
+
+/* ── Floating 3D marks in section headers (decorative) ── */
+.depth-hint {
+  transform-style: preserve-3d;
+}
+
+/* Respect reduced-motion: disable all the new 3D motion */
+@media (prefers-reduced-motion: reduce) {
+  .tilt3d, .about-img-frame { transform: none !important; }
+  .float-3d { animation: none !important; }
+  .reveal.reveal-3d { transform: translateY(28px); }
+  .reveal.reveal-3d.visible { transform: none; }
+}

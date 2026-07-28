@@ -553,6 +553,59 @@
   }));
   scene.add(dust);
 
+  /* ── Orbiting particle shell: points riding the globe surface,
+     giving the tag-cloud a sense of atmosphere and motion ── */
+  const ORB = 320;
+  const og = new THREE.BufferGeometry();
+  const op = new Float32Array(ORB * 3);
+  const orbData = [];
+  for (let i = 0; i < ORB; i++) {
+    // even distribution on sphere via golden spiral
+    const y = 1 - (i / (ORB - 1)) * 2;
+    const rad = Math.sqrt(1 - y * y);
+    const theta = Math.PI * (3 - Math.sqrt(5)) * i;
+    orbData.push({ y, rad, theta, r: R * (1.04 + Math.random() * 0.14) });
+    op[i*3] = op[i*3+1] = op[i*3+2] = 0;
+  }
+  og.setAttribute('position', new THREE.BufferAttribute(op, 3));
+  const orbit = new THREE.Points(og, new THREE.PointsMaterial({
+    color: 0xe8b84b, size: 0.09, transparent: true, opacity: 0.55, sizeAttenuation: true,
+  }));
+  world.add(orbit);
+
+  /* ── Constellation lines: connect each word to its nearest
+     neighbours, forming a glowing wireframe network ── */
+  const linePts = [];
+  for (let i = 0; i < sprites.length; i++) {
+    // find 2 nearest neighbours
+    const a = sprites[i].position;
+    const dists = [];
+    for (let j = 0; j < sprites.length; j++) {
+      if (i === j) continue;
+      dists.push({ j, d: a.distanceTo(sprites[j].position) });
+    }
+    dists.sort((p, q) => p.d - q.d);
+    for (let k = 0; k < 2; k++) {
+      const b = sprites[dists[k].j].position;
+      linePts.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+  }
+  const lg = new THREE.BufferGeometry();
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(linePts, 3));
+  const lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({
+    color: 0xe8b84b, transparent: true, opacity: 0.09,
+  }));
+  world.add(lines);
+
+  /* Second, counter-rotating orbit ring for extra 3D structure */
+  const ring2 = new THREE.Mesh(
+    new THREE.RingGeometry(R * 1.12, R * 1.125, 96),
+    new THREE.MeshBasicMaterial({ color: 0xf5d07a, transparent: true, opacity: 0.08, side: THREE.DoubleSide })
+  );
+  ring2.rotation.x = Math.PI / 3;
+  ring2.rotation.z = Math.PI / 5;
+  world.add(ring2);
+
   /* ── Interaction ── */
   const target = { x: 0, y: 0 }, cur = { x: 0.15, y: -0.1 };
   window.addEventListener('pointermove', e => {
@@ -579,6 +632,24 @@
     world.rotation.x += ((-cur.y * 0.35) - world.rotation.x) * 0.05;
 
     dust.rotation.y += dt * 0.03;
+
+    /* orbiting particle shell — each point drifts along its ring */
+    const t = clock.elapsedTime;
+    const pos = orbit.geometry.attributes.position.array;
+    for (let i = 0; i < ORB; i++) {
+      const o = orbData[i];
+      const th = o.theta + t * (0.12 + o.y * 0.05);
+      const x = Math.cos(th) * o.rad;
+      const z = Math.sin(th) * o.rad;
+      pos[i*3]   = x * o.r;
+      pos[i*3+1] = o.y * o.r;
+      pos[i*3+2] = z * o.r;
+    }
+    orbit.geometry.attributes.position.needsUpdate = true;
+
+    /* counter-rotating outer ring + pulsing glow core */
+    ring2.rotation.z -= dt * 0.08;
+    glow.material.opacity = 0.04 + Math.sin(t * 1.2) * 0.015;
 
     /* depth-based fade: words at the front glow, words behind recede */
     for (const sp of sprites) {
@@ -845,6 +916,124 @@ form.addEventListener('submit', e => {
   const data = new FormData(form);
   window.location.href = `mailto:anandsagar0006@gmail.com?subject=Portfolio Inquiry from ${data.get('fullname')}&body=${encodeURIComponent(data.get('message'))}`;
 });
+
+/* ══════════════════════════════════════════
+   3D INTERACTION ENGINE
+   Universal pointer-driven tilt for cards, a
+   parallax scroll layer, and depth-entrance
+   reveals. Progressive + reduced-motion safe.
+══════════════════════════════════════════ */
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1 ── Tag cards so CSS + JS can drive real 3D tilt ───────── */
+  const tiltSelectors = [
+    '.skill-card', '.proj-card', '.edu-card',
+    '.profile-card', '.proj-featured'
+  ];
+  const tiltCards = document.querySelectorAll(tiltSelectors.join(','));
+  tiltCards.forEach((card, i) => {
+    card.classList.add('tilt3d');
+    // Gentle idle float, staggered so the grid breathes out of sync
+    card.classList.add('float-3d');
+    if (i % 3 === 1) card.classList.add('delay-1');
+    if (i % 3 === 2) card.classList.add('delay-2');
+  });
+
+  /* Convert plain card reveals into 3D depth reveals */
+  document.querySelectorAll('.skill-card.reveal, .edu-card.reveal, .profile-card.reveal, .proj-card.reveal')
+    .forEach(el => el.classList.add('reveal-3d'));
+
+  if (reduce) return; // no pointer motion for reduced-motion users
+
+  const MAX = 11;            // max tilt degrees
+  const LIFT = 18;           // translateZ lift in px
+
+  function bindTilt(card) {
+    let raf = null, tx = 0, ty = 0, cx = 0, cy = 0;
+
+    function onMove(e) {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;   // 0 → 1
+      const py = (e.clientY - r.top) / r.height;   // 0 → 1
+      tx = (py - 0.5) * -2 * MAX;                   // rotateX
+      ty = (px - 0.5) *  2 * MAX;                   // rotateY
+      card.style.setProperty('--mx', (px * 100) + '%');
+      card.style.setProperty('--my', (py * 100) + '%');
+      if (!raf) raf = requestAnimationFrame(render);
+    }
+    function render() {
+      raf = null;
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      card.style.setProperty('--rx', cx.toFixed(2) + 'deg');
+      card.style.setProperty('--ry', cy.toFixed(2) + 'deg');
+      card.style.setProperty('--tz', LIFT + 'px');
+      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05)
+        raf = requestAnimationFrame(render);
+    }
+    function onEnter() {
+      card.classList.add('tilt-active');
+      // Pause idle float while actively hovered so tilt reads cleanly
+      card.style.animationPlayState = 'paused';
+    }
+    function onLeave() {
+      card.classList.remove('tilt-active');
+      tx = ty = 0;
+      card.style.setProperty('--tz', '0px');
+      card.style.animationPlayState = '';
+      if (!raf) raf = requestAnimationFrame(render);
+    }
+    card.addEventListener('pointerenter', onEnter);
+    card.addEventListener('pointermove', onMove);
+    card.addEventListener('pointerleave', onLeave);
+  }
+  tiltCards.forEach(bindTilt);
+
+  /* 2 ── About image parallax tilt (multi-layer depth) ─────── */
+  (function () {
+    const outer = document.querySelector('.about-img-outer');
+    const frame = document.querySelector('.about-img-frame');
+    if (!outer || !frame) return;
+    let raf = null, tx = 0, ty = 0, cx = 0, cy = 0;
+    outer.addEventListener('pointermove', e => {
+      const r = outer.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      tx = -py * 12; ty = px * 12;
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    outer.addEventListener('pointerenter', () => frame.classList.add('tilt-active'));
+    outer.addEventListener('pointerleave', () => {
+      frame.classList.remove('tilt-active');
+      tx = ty = 0; if (!raf) raf = requestAnimationFrame(step);
+    });
+    function step() {
+      raf = null;
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+      frame.style.transform =
+        `perspective(1200px) rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05)
+        raf = requestAnimationFrame(step);
+    }
+  })();
+
+  /* 3 ── Scroll parallax: section tags drift for layered depth ─ */
+  const parallaxEls = document.querySelectorAll('.hero-glow, .hero-right-bg');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      parallaxEls.forEach((el, i) => {
+        const depth = (i + 1) * 0.04;
+        el.style.transform = `translate3d(0, ${y * depth}px, 0)`;
+      });
+      ticking = false;
+    });
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
