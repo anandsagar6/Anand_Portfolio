@@ -427,10 +427,25 @@ img { display: block; max-width: 100%; }
   font-size: 15px;
   line-height: 1.85;
   min-height: 340px;
+  color: var(--term-text); /* keeps plain Java text such as `name =` visible */
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.terminal-body > div {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  min-width: 100%;
   white-space: pre;
 }
-.terminal-body > div { display: flex; align-items: baseline; white-space: pre; }
-.tcode { white-space: pre; font-family: var(--mono); }
+.tcode {
+  min-width: 0;
+  color: var(--term-text);
+  white-space: pre;
+  font-family: var(--mono);
+}
 .ln  { color: rgba(255,255,255,0.24); user-select: none; margin-right: 20px; min-width: 22px; display: inline-block; text-align: right; font-size: 13px; flex-shrink: 0; }
 .kw  { color: #c792ea; }
 .cls { color: #82aaff; }
@@ -1039,7 +1054,9 @@ footer {
   .hamburger { display: flex; }
   .hero { grid-template-columns: 1fr; }
   .hero-left { padding: 120px 28px 60px; }
-  .hero-right { padding: 40px 28px 80px; }
+  .hero-right { width: 100%; padding: 40px 28px 80px; }
+  .terminal-float,
+  .terminal { max-width: 720px; }
   .hero-canvas {
     animation: heroCanvasIn 2s ease 0.3s forwards;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%);
@@ -1071,6 +1088,33 @@ footer {
   .profiles-grid { grid-template-columns: 1fr 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .about-badge { bottom: -12px; right: -8px; }
+
+  .hero-right { padding: 24px 12px 56px; }
+  .terminal-float { animation: none; }
+  .terminal {
+    border-radius: 8px;
+    transform: none !important;
+  }
+  .terminal-bar { padding: 10px 12px; gap: 6px; }
+  .dot { width: 9px; height: 9px; }
+  .terminal-title { margin-left: 4px; font-size: 11px; }
+  .terminal-body {
+    min-height: 0;
+    padding: 14px 10px 18px 8px;
+    font-size: clamp(8.5px, 2.45vw, 11px);
+    line-height: 1.65;
+  }
+  .ln {
+    min-width: 18px;
+    margin-right: 8px;
+    font-size: 0.9em;
+  }
+}
+
+/* Touch devices should stay flat and stable instead of reacting to finger movement. */
+@media (pointer: coarse) {
+  .terminal-float { animation: none; }
+  .terminal { transform: none !important; }
 }
 
 /* ── Reduced motion ── */
